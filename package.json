@@ -2,6 +2,13 @@
   "name": "abhi-arya-photography-studio",
   "version": "1.0.0",
   "private": true,
-  "description": "Native SwiftUI iOS photography studio app.",
-  "license": "UNLICENSED"
+  "description": "SwiftUI photography studio app and Node.js booking request API.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
 }
