@@ -13,6 +13,8 @@ npm test
 
 By default, the API listens on `127.0.0.1:3000` and stores requests in `data/bookings.sqlite`. Set `PORT`, `HOST`, or `DB_PATH` to change those defaults. Keep the service on localhost unless you have configured a secure deployment; the API does not include authentication.
 
+For Render, `render.yaml` configures the API and a persistent 1 GB disk for SQLite. Deploy the repository as a Blueprint in your Render account; Render's persistent disk requires a paid service plan.
+
 Submit a `POST /api/bookings` request with `Content-Type: application/json` and a JSON body:
 
 ```json
