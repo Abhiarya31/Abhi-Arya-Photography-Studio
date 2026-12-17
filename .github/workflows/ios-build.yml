@@ -1,0 +1,40 @@
+name: iOS Build and Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: macos-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Select an available iPhone simulator
+        id: simulator
+        run: |
+          device_id="$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          iphones = [device for runtime in devices.values() for device in runtime
+                     if device["name"].startswith("iPhone")]
+          if not iphones:
+              raise SystemExit("No available iPhone simulator found")
+          print(iphones[0]["udid"])
+          ')"
+          echo "id=$device_id" >> "$GITHUB_OUTPUT"
+
+      - name: Build and run tests
+        run: |
+          xcodebuild test \
+            -project "Abhi-Arya-Photography-Studio.xcodeproj" \
+            -scheme "Abhi Arya Photography Studio" \
+            -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.id }}" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO

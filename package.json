@@ -1,0 +1,7 @@
+{
+  "name": "abhi-arya-photography-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native SwiftUI iOS photography studio app.",
+  "license": "UNLICENSED"
+}
